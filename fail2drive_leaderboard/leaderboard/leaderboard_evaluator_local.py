@@ -494,8 +494,20 @@ def main():
 
     parser.add_argument("--track", type=str, default='SENSORS',
                         help="Participation track: SENSORS, MAP")
-    parser.add_argument('--resume', type=int, default=False,
-                        help='Resume execution from last checkpoint?')
+    resume_group = parser.add_mutually_exclusive_group()
+    resume_group.add_argument(
+        '--resume',
+        dest='resume',
+        action='store_true',
+        help='Resume execution from last checkpoint.',
+    )
+    resume_group.add_argument(
+        '--no-resume',
+        dest='resume',
+        action='store_false',
+        help='Start from a fresh checkpoint (default).',
+    )
+    parser.set_defaults(resume=False)
     parser.add_argument("--checkpoint", type=str, default='./simulation_results.json',
                         help="Path to checkpoint used for saving statistics and resuming")
     parser.add_argument("--debug-checkpoint", type=str, default='./live_results.txt',
